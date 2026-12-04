@@ -16,7 +16,7 @@ from reliability import evaluate_availability
 
 
 ROOT = Path(__file__).parents[1]
-DOCUMENT = ROOT / "document"
+RUNS = ROOT / "runs"
 
 
 def _value(value: object) -> str:
@@ -177,8 +177,8 @@ def build_hand_check() -> str:
 def main() -> None:
     """Write and print the hand-check markdown."""
     output = build_hand_check()
-    DOCUMENT.mkdir(parents=True, exist_ok=True)
-    path = DOCUMENT / "hand_check.md"
+    RUNS.mkdir(parents=True, exist_ok=True)
+    path = RUNS / "hand_check.md"
     path.write_text(output, encoding="utf-8")
     print(output)
 

@@ -1,6 +1,6 @@
 # Campus Link Design Assumptions
 
-The workbook-based rerun on 2026-12-03 changes L4 from single-mode fibre to OM3 with the selected SX optics. The input mapping and results are documented in [the workbook update](plan_change_report.md).
+The [datasheet workbook](../data/campus_link_datasheet_values.xlsx) supports the catalogue values in [media.csv](../data/media.csv). The workbook-based rerun on 3 December 2026 changed L4 from single-mode fibre to OM3 with the selected 1,000 m SX configuration. L4's modeled receive power is −12.30 dBm and its margin is 4.70 dB against a 3 dB minimum. The change reduced the baseline from 94,060 to 88,060 cost units.
 
 ## Availability
 

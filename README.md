@@ -2,9 +2,18 @@
 
 CampusLink Planner evaluates the media, availability, and cost of a six-building campus network. It uses four CSV inputs to select compliant cable and spare circuits, test budget cuts, and generate a Cisco Packet Tracer handoff. The validated Packet Tracer lab demonstrates logical IP forwarding and OSPF failover. Python evaluates physical reach, loss, data rate, and availability.
 
-[Final technical report](document/CampusLink_Planner_Technical_Report.pdf) · [Dashboard guide](document/dashboard.md) · [Packet Tracer guide](document/packet_tracer_baseline.md) · [Engineering assumptions](document/assumptions.md)
+[Final technical report](document/CampusLink_Planner_Technical_Report.pdf) · [Packet Tracer guide](document/packet_tracer_baseline.md) · [Engineering assumptions](document/assumptions.md)
 
-The original coursework roadmaps and contribution log are in [document/coursework](document/coursework/).
+## CSV inputs and datasheet workbook
+
+| Editable input | Use |
+| --- | --- |
+| [`links.csv`](data/links.csv) | Building endpoints, distances, data-rate and availability targets, EMI and conduit |
+| [`buildings.csv`](data/buildings.csv) | Building IDs and LAN host counts |
+| [`media.csv`](data/media.csv) | Media catalogue, engineering parameters, and prices |
+| [`params.csv`](data/params.csv) | Budget, sensitivity cut, and shared planning parameters |
+
+The [datasheet workbook](data/campus_link_datasheet_values.xlsx) records the source values used to build the media catalogue. The app reads the four CSV files above. For fixed-topology pricing, change `cost_per_m`, `install_per_m`, or `fixed_cost` in `media.csv`, and `budget` or `armoured_surcharge_per_m` in `params.csv`.
 
 ## Setup
 
@@ -35,6 +44,10 @@ python -m pip install -r raw/app/requirements-app.txt
 python -m streamlit run raw/app/streamlit_app.py
 ```
 
+## Use the dashboard
+
+Upload revised CSVs under **Scenario inputs** and select **Run scenario**. The app uses the current scenario for any table you skip. When changing building IDs and link endpoints, upload the buildings and links files together. Download the scenario ZIP to save the input snapshot and results.
+
 ## Reproduce the design
 
 Run these commands with your project Python from the repository root. Replace `python` with the virtual environment executable if you have not activated it.
@@ -56,11 +69,11 @@ Omit `--no-plots` to generate the line-code spectrum. Use another directory unde
 
 | Path | Contents |
 | --- | --- |
-| [`document/`](document/) | Final report, application and simulator guides, assumptions, addressing tables, and engineering evidence |
+| [`document/`](document/) | Final technical report, engineering assumptions, and simulator guide |
 | [`raw/`](raw/) | Python model, dashboard source, tests, bundled export codec, and IOS configuration templates |
 | [`pkt/`](pkt/) | Checked-in Packet Tracer labs and the baseline wiring and pricing reference tables |
 | [`data/`](data/) | Baseline input CSVs and the workbook used to document catalogue values |
 | [`results/`](results/) | Baseline result tables and plots, including fixtures used by the test suite |
 | `runs/` | Local output for fresh analyses, ignored by Git |
 
-The technical PDF records paths from the earlier project layout. Its `code/`, `app/`, `docs/`, and `packet_tracer/` references correspond to `raw/`, `raw/app/`, `document/`, and `pkt/` here. The pricing demo is now in `pkt/`, and the IOS templates are in `raw/ios/`.
+The technical PDF records paths from the earlier project layout. Its `code/`, `app/`, `docs/`, and `packet_tracer/` references correspond to `raw/`, `raw/app/`, `document/`, and `pkt/` here. Dashboard operating instructions are in this README. The pricing demo is in `pkt/`, the IOS templates are in `raw/ios/`, and the baseline media plan, cost structure, and rejected options are in `results/`.
