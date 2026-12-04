@@ -281,6 +281,7 @@ const mediaNames = {cat6:"Cat6 copper", om3:"OM3 multimode", smf:"Single-mode fi
 const inputNames = ["links","media","params","buildings"];
 const viewButtons = [...document.querySelectorAll(".views button")];
 let current;
+let activeUploads = {};
 let tab = "plan";
 
 function element(tag, text, className) {
@@ -358,6 +359,10 @@ function showFixedPricing(target, pricing) {
     const download = element("button", "Generate pricing lab (.pkt)", "form-button primary");
     download.type = "submit";
     form.append(label, download);
+    form.addEventListener("submit", event => {
+        const parameters = new URLSearchParams({name:input.value});
+        downloadActiveScenario(event, form.action + "?" + parameters);
+    });
     target.append(form);
 
     const columns = ["link_id", "bldg_a", "bldg_b", "media", "base_cost", "spare_cost", "total"];
@@ -418,6 +423,40 @@ function render() {
     }
 }
 
+async function downloadActiveScenario(event, url) {
+    if (!current?.stateless || !Object.keys(activeUploads).length) return;
+    event.preventDefault();
+    const message = $("upload-message");
+    message.className = "";
+    message.textContent = "Preparing download…";
+    try {
+        const response = await fetch(url, {
+            method:"POST", headers:{"Content-Type":"application/json"},
+            body:JSON.stringify({uploads:activeUploads})
+        });
+        if (!response.ok) {
+            const details = await response.json().catch(() => ({}));
+            throw new Error(details.error || "The download could not be generated.");
+        }
+        const filename = response.headers.get("Content-Disposition")?.match(/filename="([^"]+)"/)?.[1];
+        const blobUrl = URL.createObjectURL(await response.blob());
+        const link = element("a");
+        link.href = blobUrl;
+        link.download = filename || new URL(url, window.location.href).pathname.split("/").pop();
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
+        message.textContent = "Download ready.";
+    } catch (error) {
+        message.className = "error";
+        message.textContent = error.message;
+    }
+}
+
+document.addEventListener("click", event => {
+    const link = event.target.closest('a[href^="/download/"]');
+    if (link) downloadActiveScenario(event, link.href);
+});
+
 async function loadScenario(body) {
     const message = $("upload-message");
     const buttons = [...document.querySelectorAll("#uploads button")];
@@ -428,8 +467,10 @@ async function loadScenario(body) {
         const response = await fetch("/api/scenario", body ? {
             method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body)
         } : undefined);
+        if (response.status === 413) throw new Error("The scenario exceeds the upload size limit.");
         const data = await response.json();
         if (!response.ok) throw new Error(data.error);
+        if (data.stateless && body) activeUploads = body.reset ? {} : body.uploads;
         current = data;
         render();
         if (body) {
@@ -463,7 +504,8 @@ $("uploads").addEventListener("submit", async event => {
             const file = $(name).files[0];
             if (file) uploads[name] = await file.text();
         }
-        await loadScenario({uploads});
+        if (!Object.keys(uploads).length) throw new Error("Choose at least one CSV.");
+        await loadScenario({uploads:current?.stateless ? {...activeUploads, ...uploads} : uploads});
     } catch (error) {
         $("upload-message").className = "error";
         $("upload-message").textContent = error.message;

@@ -65,6 +65,10 @@ Omit `--no-plots` to generate the line-code spectrum. Use another directory unde
 - Open [CampusLink_Pricing_Demo.pkt](pkt/CampusLink_Pricing_Demo.pkt) for a saved pricing example. For new prices, upload the edited media or parameters CSVs in the dashboard, run the scenario, and use **Packet Tracer → Fixed-topology pricing → Generate pricing lab (.pkt)**. The export updates the canvas note and retains the validated lab topology.
 - For topology or addressing changes, download the generated handoff ZIP and use its wiring and IOS instructions to build and validate the changed design in Packet Tracer.
 
+## Deploy on Vercel
+
+Set the Vercel Root Directory to the repository root. Vercel detects the dashboard's WSGI entry point in `wsgi.py` and installs dependencies from `requirements.txt`. The hosted dashboard keeps edited CSVs in the open browser tab and includes them with each export request. Reloading the page restores the baseline.
+
 ## Repository layout
 
 | Path | Contents |

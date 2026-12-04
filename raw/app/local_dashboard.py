@@ -57,6 +57,37 @@ def scenario_payload(scenario, label):
     }
 
 
+def scenario_from_uploads(uploads, fallback):
+    if not isinstance(uploads, dict) or not uploads:
+        raise ValueError("Choose at least one CSV.")
+    if any(name not in REQUIRED_COLUMNS or not isinstance(text, str) for name, text in uploads.items()):
+        raise ValueError("Provide CSV text in the matching upload fields.")
+    frames = read_scenario(
+        uploads={name: text.encode("utf-8") for name, text in uploads.items()},
+        fallback=fallback,
+    )
+    return run_scenario(frames)
+
+
+def scenario_download(scenario, path, name):
+    if path == "/download/packet-tracer.zip" and scenario.packet_tracer:
+        return scenario.packet_tracer, "application/zip", "packet_tracer_handoff.zip"
+    if path == "/download/packet-tracer-lab.pkt" and scenario.packet_tracer_lab:
+        return scenario.packet_tracer_lab, "application/octet-stream", VALIDATED_LAB_FILENAME
+    if path == "/download/packet-tracer-pricing.pkt":
+        pricing = fixed_topology_pricing(scenario.inputs)
+        return pricing_lab(pricing, name), "application/octet-stream", PRICING_LAB_FILENAME
+    if path == "/download/scenario.zip":
+        buffer = BytesIO()
+        with ZipFile(buffer, "w", ZIP_DEFLATED) as archive:
+            for name, frame in scenario.inputs.items():
+                archive.writestr(f"inputs/{name}.csv", frame.to_csv(index=False))
+            for name, payload in scenario_artifacts(scenario).items():
+                archive.writestr(f"results/{name}", payload)
+        return buffer.getvalue(), "application/zip", "campuslink_scenario.zip"
+    raise FileNotFoundError("Download not found.")
+
+
 class DashboardServer(HTTPServer):
     def __init__(self, port):
         self.baseline = run_scenario(read_scenario())
@@ -97,29 +128,18 @@ class DashboardHandler(BaseHTTPRequestHandler):
             self.reply(200, self.server.html, "text/html; charset=utf-8")
         elif self.path == "/api/scenario":
             self.json_reply(200, scenario_payload(self.server.scenario, self.server.label))
-        elif self.path == "/download/packet-tracer.zip" and self.server.scenario.packet_tracer:
-            self.reply(200, self.server.scenario.packet_tracer, "application/zip", "packet_tracer_handoff.zip")
-        elif self.path == "/download/packet-tracer-lab.pkt" and self.server.scenario.packet_tracer_lab:
-            self.reply(200, self.server.scenario.packet_tracer_lab, "application/octet-stream", VALIDATED_LAB_FILENAME)
-        elif self.path.partition("?")[0] == "/download/packet-tracer-pricing.pkt":
+        elif self.path.startswith("/download/"):
+            path, _, query_string = self.path.partition("?")
+            name = self.server.label
             try:
-                query = parse_qs(self.path.partition("?")[2], max_num_fields=4)
-                name = query.get("name", [self.server.label])[0].strip() or self.server.label
-                pricing = fixed_topology_pricing(self.server.scenario.inputs)
-                lab = pricing_lab(pricing, name)
+                if path == "/download/packet-tracer-pricing.pkt":
+                    query = parse_qs(query_string, max_num_fields=4)
+                    name = query.get("name", [name])[0].strip() or name
+                self.reply(200, *scenario_download(self.server.scenario, path, name))
+            except FileNotFoundError as error:
+                self.json_reply(404, {"error": str(error)})
             except (OSError, ValueError) as error:
                 self.json_reply(400, {"error": str(error)})
-            else:
-                self.reply(200, lab, "application/octet-stream", PRICING_LAB_FILENAME)
-        elif self.path == "/download/scenario.zip":
-            scenario = self.server.scenario
-            buffer = BytesIO()
-            with ZipFile(buffer, "w", ZIP_DEFLATED) as archive:
-                for name, frame in scenario.inputs.items():
-                    archive.writestr(f"inputs/{name}.csv", frame.to_csv(index=False))
-                for name, payload in scenario_artifacts(scenario).items():
-                    archive.writestr(f"results/{name}", payload)
-            self.reply(200, buffer.getvalue(), "application/zip", "campuslink_scenario.zip")
         elif self.path.startswith("/template/"):
             name = self.path.removeprefix("/template/")
             if name in {f"{key}.csv" for key in REQUIRED_COLUMNS}:
@@ -154,16 +174,8 @@ class DashboardHandler(BaseHTTPRequestHandler):
             if payload.get("reset") is True:
                 scenario, label = self.server.baseline, "Project CSVs"
             else:
-                uploads = payload.get("uploads")
-                if not isinstance(uploads, dict) or not uploads:
-                    raise ValueError("Choose at least one CSV.")
-                if any(name not in REQUIRED_COLUMNS or not isinstance(text, str) for name, text in uploads.items()):
-                    raise ValueError("Provide CSV text in the matching upload fields.")
-                frames = read_scenario(
-                    uploads={name: text.encode("utf-8") for name, text in uploads.items()},
-                    fallback=self.server.scenario.inputs,
-                )
-                scenario, label = run_scenario(frames), "Uploaded CSVs"
+                scenario = scenario_from_uploads(payload.get("uploads"), self.server.scenario.inputs)
+                label = "Uploaded CSVs"
             response = scenario_payload(scenario, label)
         except (ValueError, OSError, ArithmeticError) as error:
             self.json_reply(400, {"error": str(error)})
