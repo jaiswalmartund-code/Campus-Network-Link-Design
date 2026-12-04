@@ -1,0 +1,36 @@
+enable
+configure terminal
+ip routing
+hostname Campus-R01
+interface FastEthernet0/1
+ no switchport
+ ip address 10.20.0.1 255.255.255.192
+ no shutdown
+ exit
+interface FastEthernet0/2
+ no switchport
+ ip address 10.10.0.1 255.255.255.252
+ ip ospf cost 10
+ no shutdown
+ exit
+interface FastEthernet0/7
+ no switchport
+ ip address 10.10.0.21 255.255.255.252
+ ip ospf cost 10
+ no shutdown
+ exit
+interface FastEthernet0/9
+ no switchport
+ ip address 10.10.0.29 255.255.255.252
+ ip ospf cost 25
+ no shutdown
+ exit
+router ospf 1
+ router-id 10.20.0.1
+ passive-interface FastEthernet0/1
+ network 10.20.0.1 0.0.0.0 area 0
+ network 10.10.0.1 0.0.0.0 area 0
+ network 10.10.0.21 0.0.0.0 area 0
+ network 10.10.0.29 0.0.0.0 area 0
+ exit
+end

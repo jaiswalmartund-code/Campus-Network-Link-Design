@@ -1,0 +1,5 @@
+check,expected,actual,status
+Link–media options evaluated,24,24,PASS
+Links with a compliant medium,6,6,PASS
+Primary link subnets allocated,6,6,PASS
+Building LAN subnets allocated,6,6,PASS

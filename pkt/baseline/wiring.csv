@@ -1,0 +1,9 @@
+link,role,device_a,port_a,device_b,port_b,subnet
+L1,Primary,Bldg-A,FastEthernet0/2,Bldg-B,FastEthernet0/2,10.10.0.0/30
+L2,Primary,Bldg-B,FastEthernet0/3,Bldg-C,FastEthernet0/3,10.10.0.4/30
+L3,Primary,Bldg-C,FastEthernet0/4,Bldg-D,FastEthernet0/4,10.10.0.8/30
+L4,Primary,Bldg-D,FastEthernet0/5,Bldg-E,FastEthernet0/5,10.10.0.12/30
+L5,Primary,Bldg-E,FastEthernet0/6,Bldg-F,FastEthernet0/6,10.10.0.16/30
+L6,Primary,Bldg-A,FastEthernet0/7,Bldg-F,FastEthernet0/7,10.10.0.20/30
+L5,Spare,Bldg-E,FastEthernet0/8,Bldg-F,FastEthernet0/8,10.10.0.24/30
+L6,Spare,Bldg-A,FastEthernet0/9,Bldg-F,FastEthernet0/9,10.10.0.28/30

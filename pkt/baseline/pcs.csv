@@ -1,0 +1,7 @@
+building,distribution_device,distribution_lan_port,pc_ip,mask,gateway
+Bldg-A,Campus-R01,FastEthernet0/1,10.20.0.2,255.255.255.192,10.20.0.1
+Bldg-B,Campus-R02,FastEthernet0/1,10.20.0.66,255.255.255.192,10.20.0.65
+Bldg-C,Campus-R03,FastEthernet0/1,10.20.0.130,255.255.255.192,10.20.0.129
+Bldg-D,Campus-R04,FastEthernet0/1,10.20.0.194,255.255.255.192,10.20.0.193
+Bldg-E,Campus-R05,FastEthernet0/1,10.20.1.2,255.255.255.192,10.20.1.1
+Bldg-F,Campus-R06,FastEthernet0/1,10.20.1.66,255.255.255.192,10.20.1.65

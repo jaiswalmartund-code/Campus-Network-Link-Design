@@ -1,0 +1,6 @@
+*.pdf binary
+*.pkt binary
+*.whl binary
+*.xlsx binary
+*.png binary
+*.cmd text eol=crlf

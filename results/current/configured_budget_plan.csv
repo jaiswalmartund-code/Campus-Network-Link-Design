@@ -1,0 +1,7 @@
+link_id,media,spare,cost,length_shortfall,rate_shortfall,avail_shortfall,power_shortfall,snr_shortfall,total_shortfall,valid
+L1,cat6,False,180.0,0.0,0.0,0.0,0.0,0.0,0.0,True
+L2,cat6,False,280.0,0.0,0.0,0.0,0.0,0.0,0.0,True
+L3,om3,False,1800.0,0.0,0.0,0.0,0.0,0.0,0.0,True
+L4,om3,False,3000.0,0.0,0.0,0.0,0.0,0.0,0.0,True
+L5,smf,False,16800.0,0.0,0.0,0.599767713469545,0.0,0.0,0.599767713469545,False
+L6,smf,True,49200.0,0.0,0.0,0.0,0.0,0.0,0.0,True

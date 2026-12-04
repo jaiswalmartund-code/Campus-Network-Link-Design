@@ -1,0 +1,25 @@
+# Local Python environments and caches
+/.venv/
+/venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+/htmlcov/
+
+# Local analysis runs and editor files
+/runs/
+/tmp/
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local credentials
+.env
+.env.*
+!.env.example
+/.streamlit/secrets.toml

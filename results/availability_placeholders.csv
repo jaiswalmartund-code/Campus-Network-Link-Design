@@ -1,0 +1,15 @@
+name,current_value,unit,source
+cat6.mtbf_h,1000000.0,hours,"Workbook A rows 4, 6, 8, 10; Leviton SS1334 and Panduit COSP358. 250 MHz cable rating; 100 MHz model reference. UNVERIFIED: reliability and cost assumptions."
+cat6.mttr_h,8.0,hours,"Workbook A rows 4, 6, 8, 10; Leviton SS1334 and Panduit COSP358. 250 MHz cable rating; 100 MHz model reference. UNVERIFIED: reliability and cost assumptions."
+cat6.cable_failure_rate_per_km,1e-05,failures per km-hour,"Workbook A rows 4, 6, 8, 10; Leviton SS1334 and Panduit COSP358. 250 MHz cable rating; 100 MHz model reference. UNVERIFIED: reliability and cost assumptions."
+om3.mtbf_h,1000000.0,hours,"Workbook B rows 7, 8, 12 and D rows 10, 11; Corning PGSF02 cabled loss, 2000 MHz-km EMB and Cisco C78-366584-11 SX. UNVERIFIED: reliability and cost assumptions."
+om3.mttr_h,12.0,hours,"Workbook B rows 7, 8, 12 and D rows 10, 11; Corning PGSF02 cabled loss, 2000 MHz-km EMB and Cisco C78-366584-11 SX. UNVERIFIED: reliability and cost assumptions."
+om3.cable_failure_rate_per_km,1e-05,failures per km-hour,"Workbook B rows 7, 8, 12 and D rows 10, 11; Corning PGSF02 cabled loss, 2000 MHz-km EMB and Cisco C78-366584-11 SX. UNVERIFIED: reliability and cost assumptions."
+smf.mtbf_h,1000000.0,hours,"Workbook C row 6 and D rows 4, 6, 7; Leviton GD055683v12 conservative cabled loss at 1310 nm and Cisco LX optical values. UNVERIFIED: reliability and cost assumptions."
+smf.mttr_h,12.0,hours,"Workbook C row 6 and D rows 4, 6, 7; Leviton GD055683v12 conservative cabled loss at 1310 nm and Cisco LX optical values. UNVERIFIED: reliability and cost assumptions."
+smf.cable_failure_rate_per_km,1e-05,failures per km-hour,"Workbook C row 6 and D rows 4, 6, 7; Leviton GD055683v12 conservative cabled loss at 1310 nm and Cisco LX optical values. UNVERIFIED: reliability and cost assumptions."
+radio.mtbf_h,500000.0,hours,UNVERIFIED - needs datasheet: radio equipment datasheet for campus vendor (TODO: confirm)
+radio.mttr_h,2.0,hours,UNVERIFIED - needs datasheet: radio equipment datasheet for campus vendor (TODO: confirm)
+radio.cable_failure_rate_per_km,1e-05,failures per km-hour,UNVERIFIED - needs datasheet: radio equipment datasheet for campus vendor (TODO: confirm)
+transceiver_mtbf_h,500000.0,hours,UNVERIFIED - needs datasheet: campus link equipment and transceiver datasheets (TODO: confirm)
+transceiver_mttr_h,4.0,hours,UNVERIFIED - needs datasheet: campus link equipment and transceiver datasheets (TODO: confirm)

@@ -1,0 +1,10 @@
+{
+  "budget": 97000.0,
+  "selected_cost": 88060.0,
+  "unserved_links": [],
+  "configured_cut": 0.15,
+  "cut_budget_met": true,
+  "cut_requirements_met": false,
+  "sensitivity_method": "Exact tiered",
+  "packet_tracer_handoff_available": true
+}
